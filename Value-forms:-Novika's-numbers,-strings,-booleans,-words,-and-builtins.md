@@ -4,7 +4,7 @@
 
 * Novika numbers are called *decimal*s. They represent numbers in the decimal (base-10) number system.
 * Novika numbers can be arbitrarily large.
-* Novika numbers can be arbitrarily precise.
+* Novika numbers have arbitrary precision.
 
 ## Literal
 
