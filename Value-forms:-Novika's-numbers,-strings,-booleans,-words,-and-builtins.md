@@ -8,12 +8,19 @@
 
 ## Literal
 
-> Note: use of `.` in decimal literals is currently unimplemented. The only way is to divide,
-> e.g., `0.5` can be written as `1 2 /`.
-
 * Without sign: `0`, `9`, `12345`.
+
 * Negative decimal: `-1`, `-0`, `-12345`.
+
 * Explicitly positive decimal: `+1`, `+0`, `+12345`.
+
+* Float decimals: `1.234`, `0.005`, `0.0`, `0.0000`
+
+* Negative float decimals: `-1.234`, `-0.0`, etc.
+
+* Explicitly positive float decimals: `+1.234`, `+0.0`, etc.
+
+Underscores are allowed in the middle of the numeric parts. Leading, trailing underscores are disallowed (your number will be interpreted as a  word). Underscores before and after `.` are disallowed (`100_.5` will be interpreted as `100_ . 5`, e.g. word `100_` followed by word `.` followed by decimal `5`; similarly after `.`)
 
 ## Predicate
 
