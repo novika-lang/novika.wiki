@@ -138,7 +138,7 @@ point ffi:allocateStruct& $: point&
 
 You can then pass it to a function that accepts `~` or `&` struct, correspondingly.
 
-To allocate and fill out the struct from inside Novika, use `ffi:buildStruct~` and `ffi:buildStruct&`. They both take an *entry block* followed by struct layout. If you're sure, you can use `this` as the layout block. If you're not, you can use a custom block with `obj`. You can use any block there, really, provided it can answer the definitions for all of the struct layout's fields (in our point example, that'd be `x` and `y`). Block friends and block inheritance work. No traps, unfortunately, but that'd be fixed soon, hopefully!
+To allocate and fill out the struct from inside Novika, use `ffi:buildStruct~` and `ffi:buildStruct&`. They both take an *entry block* followed by struct layout. If you're sure, you can use `this` as the entry block. If you're not, you can use a custom block with `obj`. You can use any block, really, provided it can answer the definitions for all of the struct layout's fields (in our point example, that'd be `x` and `y`). Block friends and block inheritance work. No traps, unfortunately, but that'd be fixed soon, hopefully!
 
 ```novika
 [ x i32 y i32 ] ffi:createLayout $: point
