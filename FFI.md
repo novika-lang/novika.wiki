@@ -50,7 +50,7 @@ On MacOS, I just don't know, but (1.) and (3.) should apply too. The extension m
 
 ## How to declare a function?
 
-```
+```novika
 '<id-of-your-library>' ffi:getLibrary @: <some-name>
 
 [
@@ -126,13 +126,126 @@ Real-world example:
 ```
 
 ## How to allocate/build/cast to a struct?
-TODO
+
+To allocate a struct, use the corresponding allocate method: `ffi:allocateStruct~` to allocate an inline struct given a struct layout, and `ffi:allocateStruct&` to allocate a struct reference given a struct layout.
+
+```novika
+[ x i32 y i32 ] ffi:createLayout $: point
+
+point ffi:allocateStruct~ $: point~
+point ffi:allocateStruct& $: point&
+```
+
+You can then pass it to a function that accepts `~` or `&` struct, correspondingly.
+
+To allocate and fill out the struct from inside Novika, use `ffi:buildStruct~` and `ffi:buildStruct&`. They both take an *entry block* followed by struct layout. If you're sure, you can use `this` as the layout block. If you're not, you can use a custom block with `obj`. You can use any block there, really, provided it can answer the definitions for all of the struct layout's fields (in our point example, that'd be `x` and `y`). Block friends and block inheritance work. No traps, unfortunately, but that'd be fixed soon, hopefully!
+
+```novika
+[ x i32 y i32 ] ffi:createLayout $: point
+
+[
+  123 $: x
+  456 $: y
+] obj point ffi:buildStruct& "or ffi:buildStruct~"
+```
+
+Using this:
+
+```novika
+[ x i32 y i32 ] ffi:createLayout $: point
+
+123 $: x
+456 $: y
+this point ffi:buildStruct& "or ffi:buildStruct~"
+```
+
+To cast an address to a struct type, use `ffi:asStruct&` and `ffi:asStruct~`.
+
+```novika
+[ x i32 y i32 ] ffi:createLayout $: point
+
+'myCoolLib' ffi:getLibrary @: myCoolLib
+
+[
+  [ FuncThatReturnsPoint* -- pointer ]
+  [ FuncThatReturnsPoint -- pointer ]
+] myCoolLib
+
+FuncThatReturnsPoint* point ffi:asStruct& $: p1
+FuncThatReturnsPoint  point ffi:asStruct~ $: p2
+```
 
 ## How to allocate/build/cast to a union?
-TODO
+
+You can allocate a union with `ffi:allocateUnion`. The usage of the word is the same as that of `ffi:allocateStruct~` and `ffi:allocateStruct&`.
+Real-world example:
+
+```novika
+...
+
+sdl:event ffi:allocateUnion $: e
+
+while: [ e ffi:addressof sdl:waitEvent 0 > ] [
+  e.type SDL_QUIT_EVENT = => break
+  e.type SDL_MOUSE_MOTION_EVENT = => [
+    e.motion.x =: mouseX
+ 
+...
+```
+
+To build a union, use `ffi:buildUnion`. It works like the `ffi:buildStruct` variants, but needs only *one of* the fields in the struct layout defined in the entry block. If more are defined, the first entry that is found is used to set the corresponding field.
+
+```novika
+[ chr char
+  ord u8
+] ffi:createLayout $: quux
+
+[ 'A' $: chr
+  this quux ffi:buildUnion
+] val $: unionByChr
+
+[ 66 $: ord
+  this quux ffi:buildUnion
+] val $: unionByOrd
+
+[ 'A' $: chr
+  123 $: ord
+  this quux ffi:buildUnion
+] val $: unionBoth
+
+unionByChr.ord leaves: 65
+unionByOrd.chr leaves: 'B'
+
+"'chr' is defined first, therefore, it is used rather
+ than 'ord'"
+unionBoth.chr leaves: 'A'
+unionBoth.ord leaves: 65
+```
+
+To cast a pointer to a union, use `ffi:asUnion`.
 
 ## How to set/get/update field in an existing struct/union?
-TODO
+
+Structs and unions are readable and submittable stores, meaning you can use `entry:fetch`, `entry:fetch?`, `entry:exists?`, `entry:isOpenEntry?` (always false for unions and structs) to get struct fields, and `entry:submit` to set/update them. You cannot add new fields to existing structs.
+
+A lot of words are implemented using the above `entry:` words, therefore, for example, you can use `.` and `->` on structs.
+
+```novika
+[ x i32 y i32 ] ffi:createLayout $: point
+
+123 $: x
+456 $: y
+this point ffi:buildStruct& $: pt
+
+pt.x leaves: 123
+pt.y leaves: 456
+
+pt -> [ x y ] leaves: [ [ 123 456 ] ]
+"... etc"
+
+pt #x 1000 entry:submit
+pt.x leaves: 1000
+```
 
 ## What is `ffi:hole`?
 TODO
@@ -144,4 +257,5 @@ TODO
 TODO
 
 ## Why is serializing FFI forms impossible?
-TODO
+
+Because I'm lazy and that'd be a bit unsafe.
