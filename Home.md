@@ -10,7 +10,7 @@ Blocks are primary in *Novika the Set of Ideas*.
 
 Finally, *Novika the Interpreter* is the expert on bringing blocks and all sorts of other ideas to life, on a personal computer. The interpreter makes these ideas useful for someone who *does* programming rather than simply *discusses* it.
 
-These three components of *Novika The Project* are not separate. They interact with each other. They "vote" on ideas and propose new ones to reach project-wide equilibrium, filling coneptual gaps or gaps in the machinery as the project progresses.
+These three components of *Novika The Project* are not separate. They interact with each other. They "vote" on ideas and propose new ones to reach project-wide equilibrium, filling conceptual gaps or gaps in the machinery as the project progresses.
 
 Long time ago, there was no such thing as a *stack* in *Novika the Set of Ideas*. Then came my decision to use the postfix notation for *Novika the Language*.
 
@@ -32,7 +32,7 @@ In my opinion, the best way to compare Novika to other languages is to compare i
 
 I find it very hard to describe Novika linearly, from the bottom to the very top. The reason is that many concepts are recursive, or assume the reader knows about something that will only become *explainable* later on.
 
-What this means for you personally is that you should skim over terms you do not understand. By "skim" I mean you should mark them as "variables" or "holes" to fill in with knowledge later. These "holes" are *constrained* by the paragraphs around them. The more you read, the more constraints you collect. With enough constraints, you should be able to understand the idea behind the terms that were previously too vague or too hard to get a good grasp on.
+What this means for you personally is that you should skim over terms you do not understand. By "skim" I mean you should mark them as "variables" or "holes" to fill in with knowledge later. These "holes" are *constrained* by the paragraphs around them. The more you read, the more constraints you collect. With enough constraints, you should be able to understand the terms.
 
 In other words, you should try to *infer* the words that you do not understand while reading rather than trying to *get* them the first time.
 
