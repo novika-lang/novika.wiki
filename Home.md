@@ -46,7 +46,7 @@ What blocks do is they glue *forms* together.
 
 **The tape** of a block glues forms sequentially and bidirectionally. This is expressed by simply listing the forms — one after another, separated by whitespace, as in `A B` or `1 2 3`.
 
-The tape also offers a "cutpoint" or insertion point called the *cursor*, and in most Novika words it is abbreviated  as simply `|`. You can move the cursor left and right programmatically, similarly to how you can do it in a textbox or an HTML `input` element. Although things do get a lot more complex and high-level with words like `|aroundOrToEnd` and `|hydrate`!
+The tape also offers a "cutpoint" or insertion point called the *cursor*, and in most Novika words it is abbreviated  as simply `|`. You can move the cursor left and right programmatically, similarly to how you can do it in a textbox or an HTML `input` element. Although things do get a lot more complex and high-level with words like `|afterOrToEnd` and `|hydrate`!
 
 **The dictionary** of a block allows to create association relationships between forms. The individual associations (as in "when you see *A*, assume *B*") are called *dictionary entries*, or *entries* for short.
 
