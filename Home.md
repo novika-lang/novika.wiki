@@ -44,21 +44,33 @@ What blocks do is they glue *forms* together.
 
 2. Another way to glue two forms is to create a sequence, for example by saying that the *A* form precedes the *B* form (and/or that the *B* form follows the *A* form).
 
+### Tape
+
 **The tape** of a block glues forms sequentially and bidirectionally. This is expressed by simply listing the forms — one after another, separated by whitespace, as in `A B` or `1 2 3`.
 
+#### Cursor
+
 The tape also offers a "cutpoint" or insertion point called the *cursor*, and in most Novika words it is abbreviated  as simply `|`. You can move the cursor left and right programmatically, similarly to how you can do it in a textbox or an HTML `input` element. Although things do get a lot more complex and high-level with words like `|afterOrToEnd` and `|hydrate`!
+
+### Dictionary
 
 **The dictionary** of a block allows to create association relationships between forms. The individual associations (as in "when you see *A*, assume *B*") are called *dictionary entries*, or *entries* for short.
 
 There are two kinds of dictionary entries — and therefore, two kinds of association relationships.
 
-The first kind is the *opens* relationship. A dictionary entry that has its two forms in an opens relationship is called an *opener entry*. 
+#### Opener entries
 
-The second kind of association relationships is the *pushes* relationship. A dictionary entry that has its two forms in an pushes relationship is called a *pusher entry*. 
+The first kind of association relationships is the *opens* relationship. A dictionary entry that has its two forms in an opens relationship is called an *opener entry*. 
 
 Opener entries are generally created using the word `@:`. Try typing `help @:` in the REPL.
 
+#### Pusher entries
+
+The second kind of association relationships is the *pushes* relationship. A dictionary entry that has its two forms in an pushes relationship is called a *pusher entry*. 
+
 Pusher entries are generally created using the word `$:`. Try typing `help $:` in the REPL.
+
+#### Submission to an entry
 
 Sometimes it is useful to change the *B* form in an association relationship. That is, in the phrase "when you see *A*, assume *B*" we may want to replace *B* with *C*. In the context of Novika and dictionary entries, this is called *submission to an entry*. Note that the kind of association relationship is not changed, what changes is only the *B* or the right-hand side of it.
 
