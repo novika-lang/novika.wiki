@@ -153,7 +153,7 @@ Exactly what the name suggests, *color forms* represent RGBA colors. The alpha c
 
 ### Word
 
-If you open any Novika source file, almost everything you will see there is *words* and block braces `[]`. Words are the forms which most often participate as the left-hand side in association relationships. That is, in the phrase "when you see the *A* form, assume the *B* form", the *A* form is most probably a word form (and the *B* form is most probably a block, by the way).
+If you open any Novika source file, almost everything you will see there is *words* and block brackets `[]`. Words are the forms which most often participate as the left-hand side in association relationships. That is, in the phrase "when you see the *A* form, assume the *B* form", the *A* form is most probably a word form (and the *B* form is most probably a block, by the way).
 
 Words are just sequences of characters. Almost any characters, in fact, other than whitespace. For instance, `swap`, `1AmA-zuůk`, `±` or even `{foobra=zoobra}` are all *single words*.
 
@@ -161,7 +161,7 @@ During parsing, word is the fallback literal. That is, instead of getting parse 
 
 ### Quoted word
 
-When a block is opened, all words in it are consequtively opened as well.
+When a block is opened, all words in it are consecutively opened as well.
 
 To counter that, you may want to *quote* your word. Unless you have to quote at runtime (which is possible, of course), you'll find the *quoted word* literal useful.
 
