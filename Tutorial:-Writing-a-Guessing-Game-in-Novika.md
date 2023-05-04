@@ -290,7 +290,7 @@ loop: [
     '> ' readLine not => quitGame
   
     [
-      [ 'Please enter a number...' echo next ] @: *died
+      [ 'Please enter a number...' echo next ] @: __died__
       parseDecimal
     ] open
     [
